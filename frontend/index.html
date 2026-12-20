@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f4f5fb">
+  <title>Draft — Text Editor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body data-theme="light">
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark">D</div><span>draft<span class="brand-dot">.</span></span></div>
+      <button class="new-doc" id="newDocBtn"><span>＋</span> New document <kbd>⌘ N</kbd></button>
+      <div class="side-label">WORKSPACE</div>
+      <div class="nav-item active"><span>▤</span> All documents <span class="nav-count" id="docCount">0</span></div>
+      <div class="side-label recent-label">YOUR DOCUMENTS</div>
+      <input id="searchDocs" class="search-docs" placeholder="⌕  Search documents..." aria-label="Search documents">
+      <div id="documentList" class="document-list"></div>
+      <div class="sidebar-bottom">
+        <div class="storage-note"><span class="status-dot"></span><span>Saved locally via CSV</span></div>
+        <div class="profile"><div class="avatar">U</div><div><strong>My workspace</strong><small>Personal</small></div><span class="more">···</span></div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="breadcrumb"><span>Workspace</span><b>/</b><strong id="crumbTitle">Untitled document</strong></div>
+        <div class="top-actions">
+          <span class="save-status" id="saveStatus"><i></i> All changes saved</span>
+          <button class="icon-button theme-toggle" id="themeToggle" title="Toggle theme" aria-label="Toggle theme">☾</button>
+          <button class="delete-button" id="deleteBtn" title="Delete current document">Delete</button>
+          <button class="share-button" id="exportBtn">Export HTML <span>↗</span></button>
+        </div>
+      </header>
+
+      <section class="editor-stage">
+        <div class="editor-wrap">
+          <div class="document-meta">
+            <input id="docTitle" class="title-input" value="Untitled document" maxlength="200" aria-label="Document title">
+            <div class="meta-row">
+              <span class="meta-caption">PERSONAL DOCUMENT</span>
+              <span class="meta-divider"></span>
+              <span id="lastEdited">Just created</span>
+              <span class="meta-spacer"></span>
+              <input id="tagsInput" class="tags-input" placeholder="+ Add tags" aria-label="Document tags">
+            </div>
+          </div>
+
+          <div class="toolbar" role="toolbar" aria-label="Text formatting">
+            <select id="fontSize" class="font-size" aria-label="Font size">
+              <option value="2">12</option><option value="3" selected>16</option><option value="4">18</option><option value="5">24</option><option value="6">32</option><option value="7">40</option>
+            </select>
+            <span class="tool-divider"></span>
+            <label class="tool color-tool" title="Text color"><span class="underlined-a">A</span><input type="color" id="textColor" value="#27324a"></label>
+            <label class="tool color-tool highlight-tool" title="Highlight color"><span>🖍</span><input type="color" id="highlightColor" value="#fff0a8"></label>
+            <button class="tool" data-command="bold" title="Bold"><b>B</b></button>
+            <button class="tool italic" data-command="italic" title="Italic">I</button>
+            <button class="tool underline active-tool" data-command="underline" title="Underline">U</button>
+            <button class="tool strike" data-command="strikeThrough" title="Strikethrough">S</button>
+            <span class="tool-divider"></span>
+            <button class="tool" data-command="justifyLeft" title="Align left">☰</button>
+            <button class="tool" data-command="justifyCenter" title="Align center">☷</button>
+            <button class="tool" data-command="justifyRight" title="Align right">☰</button>
+            <span class="tool-divider"></span>
+            <button class="tool list-tool" data-command="insertOrderedList" title="Numbered list">₁₂☷</button>
+            <button class="tool list-tool" data-command="insertUnorderedList" title="Bulleted list">☷</button>
+            <span class="tool-divider"></span>
+            <button class="tool image-tool" id="imageBtn" title="Insert image">▧</button>
+            <input type="file" id="imageInput" accept="image/*" hidden>
+            <button class="tool" id="linkBtn" title="Insert link">↗</button>
+            <span class="tool-divider"></span>
+            <button class="tool clear-tool" id="clearFormat" title="Clear formatting">T̸</button>
+            <button class="tags-tool" id="focusTags">Tags</button>
+          </div>
+
+          <article id="editor" class="editor" contenteditable="true" spellcheck="true" data-placeholder="Start writing something...">
+            <h1>Welcome to Draft.</h1>
+            <p>A clean space for your thoughts, ideas and notes.</p>
+            <p>Click here and start writing. Your changes are saved automatically.</p>
+          </article>
+          <div class="editor-footer"><span><span class="footer-dot"></span> Autosave enabled</span><span id="wordCount">0 words</span></div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <div id="toast" class="toast"></div>
+  <script src="/script.js"></script>
+</body>
+</html>
