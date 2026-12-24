@@ -25,9 +25,22 @@ app.add_middleware(
 )
 
 class DocumentCreate(BaseModel):
-    title: str = Field(default="Untitled document", max_length=200)
-    content: str = ""
-    tags: str = ""
+    title: str = Field(
+        default="Untitled document",
+        min_length=1,
+        max_length=200,
+        description="Document title"
+    )
+    content: str = Field(
+        default="",
+        max_length=500000,
+        description="Document content"
+    )
+    tags: str = Field(
+        default="",
+        max_length=1000,
+        description="Document tags"
+    )
 
 class DocumentUpdate(BaseModel):
     title: str | None = Field(default=None, max_length=200)
