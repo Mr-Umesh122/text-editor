@@ -43,10 +43,19 @@ class DocumentCreate(BaseModel):
     )
 
 class DocumentUpdate(BaseModel):
-    title: str | None = Field(default=None, max_length=200)
-    content: str | None = None
-    tags: str | None = None
-
+    title: str | None = Field(
+        default=None,
+        min_length=1,
+        max_length=200
+    )
+    content: str | None = Field(
+        default=None,
+        max_length=500000
+    )
+    tags: str | None = Field(
+        default=None,
+        max_length=1000
+    )
 def ensure_storage():
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     if not CSV_FILE.exists():
